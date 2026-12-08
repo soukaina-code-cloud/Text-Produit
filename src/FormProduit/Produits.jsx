@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import Listing from "./Listing";
 import Filter from "./Filter";
+
 export default function Produits(){
    const products = [
   { code: "P001", name: "Téléphone Samsung", prix: 2500, quality: "Excellent" },
@@ -19,10 +20,12 @@ function filterd(mot){
    setRechercher(mot)
 }
 let productsFilterd=products.filter(product=>(
-    product.name.includes(rechercher.toLocaleUpperCase())
+    product.name.toLowerCase().includes(rechercher.toUpperCase())
 ));
+let chekbox=products.map((product,index)=>(<div key={index}><input type="checkbox" value={product.quality}/><span>{product.quality}</span></div>))
 return(<>
-<Filter filterd={filterd}/>
-{/* <Listing products={productsFilterd}/> */}
+<Filter filtered={productsFilterd} products={products}  />
+
+
 </>)
 }

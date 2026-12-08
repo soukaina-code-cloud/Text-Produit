@@ -1,3 +1,4 @@
+
 export default function Listing({products}){
     
     return(<>
@@ -11,7 +12,7 @@ export default function Listing({products}){
             </tr>
         </thead>
         <tbody>
-            {props.products.map((index,p)=>(
+            {products.map((p,index)=>(
                 <tr key={index}>
                     <td>{p.code}</td>
                     <td>{p.name}</td>
